@@ -1,7 +1,7 @@
 import db from './src/database/database.js'
 
-import {loggerMiddleware} from './src/middleware/index.js';
-import express, {json, urlencoded} from 'express';
+import { loggerMiddleware } from './src/middleware/index.js';
+import express, { json, urlencoded } from 'express';
 
 const app = express();
 const port = 3000;
@@ -9,7 +9,7 @@ const port = 3000;
 // Middleware para formatar o body para JSON
 app.use(json());
 //Para formatar os dados do formulário (x-www-form-urlencoded)
-app.use(urlencoded({extended: true}));
+app.use(urlencoded({ extended: true }));
 
 app.use(loggerMiddleware);
 
