@@ -1,4 +1,4 @@
-class produtoController {
+class ProdutoController {
     
     static criarProduto(req, res) {
         let produto = req.body;
@@ -21,7 +21,7 @@ class produtoController {
         });
     }
 
-    static deletarProduto(req, res) {
+    static apagarProduto(req, res) {
         let id = req.params.id;
         let produto = req.body;
 
@@ -34,4 +34,4 @@ class produtoController {
 
 }
 
-export default produtoController;
+export default ProdutoController;

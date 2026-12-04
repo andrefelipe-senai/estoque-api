@@ -1,11 +1,11 @@
 import { Router } from 'express';
 const router = Router();
 
-import produtosController from '../controllers/produtosController.js'
+import ProdutosController from '../controllers/produtosController.js'
 
-router.post('/', produtosController.criarProduto);
-router.put('/:id', produtosController.alterarProduto);
-router.delete('/:id', produtosController.deletarProduto);
+router.post('/', ProdutosController.criarProduto);
+router.put('/:id', ProdutosController.alterarProduto);
+router.delete('/:id', ProdutosController.apagarProduto);
 
 router.get('/', (req, res) => {
     res.status(200).json({
