@@ -14,7 +14,7 @@ class ProdutoController {
                     "produto": produto
                 });
             })
-            .catch()
+            //.catch()
 
     }
 
