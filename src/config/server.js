@@ -11,9 +11,9 @@ app.use(urlencoded({ extended: true }));
 
 app.use(loggerMiddleware);
 
-app.use(errorMiddleware)
-
 //importar as rotas depois do middleware para formatar o body, caso contrário, não vai funcionar
 app.use('/api', routes);
+
+app.use(errorMiddleware)
 
 export default app;
