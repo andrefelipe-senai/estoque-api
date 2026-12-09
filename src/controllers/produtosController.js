@@ -2,7 +2,7 @@ import ProdutoModel from '../models/produtosModel.js'
 
 class ProdutoController {
     
-    static criar(req, res) {
+    static criar(req, res, next) {
         let produto = new ProdutoModel(req.body);
         produto.criar()
             .then(resultado => {
@@ -13,8 +13,7 @@ class ProdutoController {
                     "codigo": 200,
                     "produto": produto
                 });
-            })
-            //.catch()
+            }).catch(err => next(err))
 
     }
 
@@ -42,12 +41,18 @@ class ProdutoController {
     }
 
     static listar(req, res) {
-        res.status(200).json({
-            "status": "Sucesso",
-            "codigo": 200,
-            "mensagem": "Lista de produtos",
-            "produtos": []
-        });
+        let produto = new ProdutoModel({id: null, nome: null, preco: null})
+        produto.listar()
+            .then(produtos => {
+                res.status(200).json({
+                    "status": "OK",
+                    "codigo": 200,
+                    "mensagem": "Lista de produtos",
+                    "produtos": produtos
+                });
+            })
+
+        
     }
 
 }
