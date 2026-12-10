@@ -1,4 +1,4 @@
-import ProdutoModel from '../models/produtosModel.js'
+import ProdutoModel from '../models/produtoModel.js'
 
 class ProdutoController {
     
@@ -10,7 +10,7 @@ class ProdutoController {
 
                 res.status(201).json({
                     "status": "Criado",
-                    "codigo": 200,
+                    "codigo": 201,
                     "produto": produto
                 });
             }).catch(err => next(err))
@@ -41,7 +41,7 @@ class ProdutoController {
     }
 
     static listar(req, res) {
-        let produto = new ProdutoModel({id: null, nome: null, preco: null})
+        let produto = new ProdutoModel()
         produto.listar()
             .then(produtos => {
                 res.status(200).json({
@@ -50,7 +50,8 @@ class ProdutoController {
                     "mensagem": "Lista de produtos",
                     "produtos": produtos
                 });
-            })
+            }).catch(err => next(err));
+
 
         
     }

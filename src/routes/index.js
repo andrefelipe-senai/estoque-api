@@ -1,9 +1,11 @@
 import {Router} from 'express';
 const router = Router();
 
-import produtoRoutes from './produtosRoutes.js';
+import produtosRoutes from './produtoRoutes.js';
+import usuariosRoutes from './usuarioRoutes.js';
 
 // registrar e montar as rotas de produtos
-router.use('/produtos', produtoRoutes);
+router.use('/produtos', produtosRoutes);
+router.use('/usuarios', usuariosRoutes);
 
 export default router;
