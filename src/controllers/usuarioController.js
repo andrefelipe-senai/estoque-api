@@ -6,7 +6,7 @@ class UsuarioController {
         let usuario = new UsuarioModel(req.body)
         Password.hash(usuario.senha)
             .then(senhaHash => {
-                this.senha = senhaHash
+                usuario.senha = senhaHash
                 usuario.criar()
                     .then(() => {
                         res.status(201).json({
