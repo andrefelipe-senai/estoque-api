@@ -11,7 +11,7 @@ class UsuarioModel {
         this.nome = nome,
         this.email = email,
         this.senha = senha
-        }
+    }
 
     criar(){
         delete this.id
@@ -31,7 +31,11 @@ class UsuarioModel {
             .select('id', 'nome', 'email')
             .where({id: this.id})
     }
+
+    buscarPorEmail(){
+        return db('usuarios')
+            .where({ email: this.email }).first();
+    }
 }
 
 export default UsuarioModel;
-
