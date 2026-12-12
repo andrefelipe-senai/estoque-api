@@ -7,9 +7,9 @@ class UsuarioModel {
         email,
         senha
     } = {}) {
-        this.id = id,
-        this.nome = nome,
-        this.email = email,
+        this.id = id
+        this.nome = nome
+        this.email = email
         this.senha = senha
     }
 
@@ -22,6 +22,7 @@ class UsuarioModel {
                 this.id = result[0]
             })
     }
+
     alterar(){}
     apagar(){}
     listar(){}
