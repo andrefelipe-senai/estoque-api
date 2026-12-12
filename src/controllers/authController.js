@@ -37,15 +37,15 @@ class AuthController {
             })
         }
 
-        if(!process.env.JMT_TOKEN) {
-            throw new Error('Variável de ambiente não preenchida JMT_TOKEN')
+        if(!process.env.JWT_TOKEN) {
+            throw new Error('Variável de ambiente não preenchida JWT_TOKEN')
         }
 
         const token = jwt.sign({
             id: resultado.id,
             nome: resultado.nome,
             email: resultado.email,
-        }, process.env.JMT_TOKEN, {expiresIn: '2h'})
+        }, process.env.JWT_TOKEN, {expiresIn: '2h'})
 
         return res.status(200).json({
             mensgem: 'Login realizado com sucesso',

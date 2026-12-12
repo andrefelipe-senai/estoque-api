@@ -30,7 +30,7 @@ class UsuarioModel {
     buscarPorId(){
         return db('usuarios')
             .select('id', 'nome', 'email')
-            .where({id: this.id})
+            .where({id: this.id}).first();
     }
 
     buscarPorEmail(){
